@@ -71,5 +71,5 @@ test('the package runs its tests and carries the CC BY 4.0 licence', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.license, 'CC-BY-4.0');
   assert.match(read('LICENSE'), /Attribution 4\.0 International/);
-  assert.match(read('LICENSE'), /Credit it as: BooksReady, booksready\.org/);
+  assert.match(read('README.md'), /Credit it as: BooksReady, booksready\.org/);
 });
