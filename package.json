@@ -1,0 +1,20 @@
+{
+  "name": "bank-statement-csv-formats",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CSV export layouts of US bank and card statements, each read from a named public source.",
+  "author": "BooksReady <hello@booksready.org>",
+  "license": "CC-BY-4.0",
+  "homepage": "https://booksready.org/bank-statement-csv-format",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/booksready/bank-formats.git"
+  },
+  "bugs": {
+    "url": "https://github.com/booksready/bank-formats/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

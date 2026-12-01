@@ -1,0 +1,152 @@
+{
+  "name": "Bank statement CSV formats",
+  "publisher": "BooksReady",
+  "url": "https://booksready.org/bank-statement-csv-format",
+  "modified": "2026-11-30",
+  "fields": [
+    {
+      "key": "bank",
+      "label": "Bank"
+    },
+    {
+      "key": "account",
+      "label": "Account"
+    },
+    {
+      "key": "header",
+      "label": "Header row"
+    },
+    {
+      "key": "columns",
+      "label": "Column order"
+    },
+    {
+      "key": "date_format",
+      "label": "Date format"
+    },
+    {
+      "key": "money_out",
+      "label": "Money out"
+    },
+    {
+      "key": "extra_lines",
+      "label": "Extra lines"
+    },
+    {
+      "key": "delimiter_quoting",
+      "label": "Delimiter and quoting"
+    },
+    {
+      "key": "source_type",
+      "label": "Source type"
+    },
+    {
+      "key": "source",
+      "label": "Source"
+    },
+    {
+      "key": "date_read",
+      "label": "Date read"
+    },
+    {
+      "key": "converter",
+      "label": "BooksReady converter"
+    },
+    {
+      "key": "page",
+      "label": "Page"
+    }
+  ],
+  "rows": [
+    {
+      "bank": "Chase",
+      "account": "Checking",
+      "header": "Details,Posting Date,Description,Amount,Type,Balance,Check or Slip #",
+      "columns": "Details (DEBIT or CREDIT); Posting Date; Description; Amount; Type (such as DEBIT_CARD, ACH_CREDIT); Balance; Check or Slip #",
+      "date_format": "MM/DD/YYYY, such as 12/01/2020",
+      "money_out": "Negative in one signed Amount column",
+      "extra_lines": "None. Newest row first.",
+      "delimiter_quoting": "Comma. Description in double quotes. Each data row has one more comma than the header, so an empty field at the end.",
+      "source_type": "Open-source importer test file (beancount-chase)",
+      "source": "beancount-chase (ArthurFDLR), file tests/test_file.csv",
+      "date_read": "2026-11-30",
+      "converter": "Read (tested on a sample in this layout)",
+      "page": "https://booksready.org/chase-qbo-file"
+    },
+    {
+      "bank": "Chase",
+      "account": "Credit card",
+      "header": "Transaction Date,Post Date,Description,Category,Type,Amount,Memo",
+      "columns": "Transaction Date; Post Date; Description; Category; Type (Sale or Payment); Amount; Memo",
+      "date_format": "MM/DD/YYYY, such as 04/09/2024",
+      "money_out": "Negative (purchases, Type Sale). Payments are positive.",
+      "extra_lines": "None. No balance column. Category is empty on payments.",
+      "delimiter_quoting": "Comma. No quotes in the test file.",
+      "source_type": "Open-source importer test file (beanhub-extract)",
+      "source": "beanhub-extract (LaunchPlatform), file tests/extractors/fixtures/chase_credit_card.csv",
+      "date_read": "2026-11-30",
+      "converter": "Read (tested on a sample in this layout)",
+      "page": "https://booksready.org/chase-qbo-file"
+    },
+    {
+      "bank": "Bank of America",
+      "account": "Checking or savings",
+      "header": "Date,Description,Amount,Running Bal.",
+      "columns": "Date; Description; Amount; Running Bal.",
+      "date_format": "MM/DD/YYYY, such as 02/05/2026",
+      "money_out": "Negative in one signed Amount column",
+      "extra_lines": "A summary table first (Description,,Summary Amt. with beginning balance, total credits, total debits, ending balance), a blank line, then the header. The first transaction row is \"Beginning balance as of\" a date with an empty Amount.",
+      "delimiter_quoting": "Comma. Amounts of 1,000 or more carry a thousands comma, so they sit in double quotes.",
+      "source_type": "Open-source importer code (pfin parser); no raw Bank of America file found in public",
+      "source": "pfin (mendelmaleh), file parser/bofa/parser.go",
+      "date_read": "2026-11-30",
+      "converter": "Read (tested on a sample in this layout)",
+      "page": "https://booksready.org/bank-of-america-export-to-quickbooks"
+    },
+    {
+      "bank": "Wells Fargo",
+      "account": "Checking (comma delimited download)",
+      "header": "No header row",
+      "columns": "Date; Amount; status mark (*); check number when there is one; Description",
+      "date_format": "MM/DD/YYYY, such as 12/04/2009",
+      "money_out": "Negative (minus sign). No balance column.",
+      "extra_lines": "None",
+      "delimiter_quoting": "Comma. Every field in double quotes.",
+      "source_type": "Open-source importer rules file (hledger), with sample rows",
+      "source": "hledger, file examples/csv/banking/wellsfargo-checking.csv.rules",
+      "date_read": "2026-11-30",
+      "converter": "Read (tested on a sample in this layout)",
+      "page": "https://booksready.org/wells-fargo-export-to-quickbooks"
+    },
+    {
+      "bank": "Citi",
+      "account": "Credit card",
+      "header": "Status,Date,Description,Debit,Credit,Member Name",
+      "columns": "Status (such as Cleared); Date; Description; Debit; Credit; Member Name",
+      "date_format": "MM/DD/YYYY, such as 11/23/2025",
+      "money_out": "Two columns. Purchases are positive in Debit. A payment is negative in Credit, such as -3748.66. The source file shows purchases and a payment and no refund.",
+      "extra_lines": "None. Member Name holds the card holder's name on each row.",
+      "delimiter_quoting": "Comma. Description in double quotes. No thousands comma in the test file.",
+      "source_type": "Open-source importer test file (beanhub-extract, read by its Citi credit card extractor)",
+      "source": "beanhub-extract (LaunchPlatform), file tests/extractors/fixtures/citi.csv",
+      "date_read": "2026-11-30",
+      "converter": "Read (tested on a sample in this layout)",
+      "page": ""
+    },
+    {
+      "bank": "Capital One",
+      "account": "Credit card",
+      "header": "Transaction Date,Posted Date,Card No.,Description,Category,Debit,Credit",
+      "columns": "Transaction Date; Posted Date; Card No. (such as 1234 in the test files); Description; Category (such as Merchandise, Other Travel, Payment/Credit); Debit; Credit",
+      "date_format": "YYYY-MM-DD, such as 2023-02-21, in both date columns",
+      "money_out": "Two columns. A purchase is positive in Debit, such as 528.55. A payment or credit is positive in Credit, such as CAPITAL ONE AUTOPAY PYMT 1000.00 or a cash back reward 32.42. The other column is empty.",
+      "extra_lines": "None. The header is line 1. No balance column.",
+      "delimiter_quoting": "Comma. No quotes in the test files.",
+      "source_type": "Open-source importer test file (beancount-capitalone), with two more importers that agree (csv2ofx test file, hledger rules file)",
+      "source": "beancount-capitalone (mtlynch), file beancount_capitalone/credit_test.py",
+      "date_read": "2026-11-29",
+      "converter": "Read (tested on a sample in this layout)",
+      "page": ""
+    }
+  ]
+}

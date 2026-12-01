@@ -1,0 +1,11 @@
+Bank,Source,URL
+Bank of America,pfin: Bank of America column names,https://git.sr.ht/~mendelmaleh/pfin/blob/master/parser/bofa/types.go
+Bank of America,"pfin: date formats (DateUS is 01/02/2006, month first)",https://git.sr.ht/~mendelmaleh/pfin/blob/master/parser/util/date.go
+Bank of America,"capybudget (vladimir-e), file packages/core/src/import/csv-header.test.ts: a test with a Bank of America shaped file (summary table, beginning balance row, thousands comma, dates such as 02/05/2026)",
+Bank of America,"ledger-converter (chinen93), file src/convertions/convertionStatement.py: a Bank of America statement reader (first line Description,,Summary Amt., header Date,Description,Amount,Running Bal.)",
+Citi,"beanhub-extract (LaunchPlatform), file beanhub_extract/extractors/citi.py: the Citi credit card extractor (same six column names)",
+Capital One,"pfin: Capital One column names (the same seven, read by name)",https://git.sr.ht/~mendelmaleh/pfin/blob/master/parser/capitalone/types.go
+Capital One,pfin: date formats (DateISO is 2006-01-02),https://git.sr.ht/~mendelmaleh/pfin/blob/master/parser/util/date.go
+Capital One,"csv2ofx (reubano), file data/test/capitalone.csv: the same header, a purchase 1000.00 in Debit and CAPITAL ONE AUTOPAY PYMT 1000.00 in Credit, dates such as 2015-12-31",
+Capital One,"hledger, file examples/csv/banking/capital-one.csv.rules: ""the format that capital one returns if you export data as .csv as of July 9 2022"", with the fields line ""fields date, posting-date, _, description, _, amount-out, amount-in""",
+Wells Fargo,"Firefly III import-configurations, file us/wellsfargo/default.json: the Wells Fargo import setting (""headers"": false)",
